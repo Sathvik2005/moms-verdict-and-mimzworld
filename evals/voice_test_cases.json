@@ -1,0 +1,22 @@
+[
+  {
+    "id": "voice_english_mixed",
+    "transcript": "I’m looking at baby lotion. Some people say it’s gentle, but others mention a rash after use.",
+    "expected": { "verdict": "mixed", "detected_language": "english" }
+  },
+  {
+    "id": "voice_arabic_mixed",
+    "transcript": "هذا المنتج جيد للبشرة الحساسة لكنه سبب تهيج لبعض الأطفال",
+    "expected": { "verdict": "mixed", "detected_language": "arabic" }
+  },
+  {
+    "id": "voice_mixed_language",
+    "transcript": "Good for skin بس السعر غالي",
+    "expected": { "verdict": "mixed", "detected_language": "mixed" }
+  },
+  {
+    "id": "voice_noise_only",
+    "transcript": "hello yeah okay hmm background chatter and unrelated words",
+    "expected": { "verdict": null }
+  }
+]

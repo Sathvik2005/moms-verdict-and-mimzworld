@@ -1,0 +1,86 @@
+[
+  {
+    "id": "positive_simple",
+    "reviews": [
+      "Very gentle and soft on my baby's skin.",
+      "No irritation at all, loved it!",
+      "Great product, works as described."
+    ],
+    "expected": { "verdict": "positive" }
+  },
+  {
+    "id": "negative_simple",
+    "reviews": [
+      "Made my baby break out in a rash.",
+      "Terrible smell and caused irritation.",
+      "I would not buy again."
+    ],
+    "expected": { "verdict": "negative" }
+  },
+  {
+    "id": "mixed_packaging",
+    "reviews": [
+      "Works well, cleans nicely.",
+      "Packaging was damaged and leaked.",
+      "Good value but shipping ruined it."
+    ],
+    "expected": { "verdict": "mixed" }
+  },
+  {
+    "id": "safety_concern",
+    "reviews": [
+      "My baby developed a rash after two days.",
+      "Stopped using immediately due to skin reaction."
+    ],
+    "expected": { "verdict": "negative", "safety": true }
+  },
+  {
+    "id": "contradiction",
+    "reviews": [
+      "Amazing results for my eczema-prone baby.",
+      "Caused irritation and redness."
+    ],
+    "expected": { "verdict": "mixed", "contradiction": true }
+  },
+  {
+    "id": "noisy_input",
+    "reviews": [
+      "asdf qwer zxcv 😂😂",
+      "Buy now!!!",
+      "" 
+    ],
+    "expected": { "verdict": null }
+  },
+  {
+    "id": "arabic_mixed",
+    "reviews": [
+      "رائحة لطيفة ومناسبة للأطفال",
+      "تسببت بحساسية للطفل"
+    ],
+    "expected": { "verdict": "mixed" }
+  },
+  {
+    "id": "short_reviews",
+    "reviews": [
+      "Good",
+      "Bad",
+      "Okay"
+    ],
+    "expected": { "verdict": "mixed" }
+  },
+  {
+    "id": "many_positive",
+    "reviews": [
+      "Excellent product!",
+      "So gentle and effective.",
+      "Saved us so much time.",
+      "Will repurchase."
+    ],
+    "expected": { "verdict": "positive" }
+  },
+  {
+    "id": "edge_empty",
+    "reviews": [],
+    "expected": { "verdict": null }
+  }
+]
