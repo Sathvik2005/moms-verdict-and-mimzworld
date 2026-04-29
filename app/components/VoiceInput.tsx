@@ -44,9 +44,11 @@ export function VoiceInput({
   const recognitionRef = useRef<RecognitionLike | null>(null);
   const interimTranscriptRef = useRef("");
   const [recordingError, setRecordingError] = useState<string | null>(null);
-  const supported =
-    typeof window !== "undefined" &&
-    Boolean(
+  const [supported, setSupported] = useState(false);
+
+  useEffect(() => {
+    // Detect speech recognition support on client after hydration to avoid mismatch
+    const hasSupport = Boolean(
       (window as Window & {
         SpeechRecognition?: RecognitionCtor;
         webkitSpeechRecognition?: RecognitionCtor;
@@ -56,6 +58,8 @@ export function VoiceInput({
           webkitSpeechRecognition?: RecognitionCtor;
         }).webkitSpeechRecognition
     );
+    setSupported(hasSupport);
+  }, []);
 
   useEffect(() => {
     const speechWindow = window as Window & {
