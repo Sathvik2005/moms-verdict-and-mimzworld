@@ -15,6 +15,7 @@ import {
 } from "@/lib/inference";
 import { buildSpokenSummary } from "@/lib/voice";
 import { buildAspectAnalysis } from "@/lib/aspects";
+import { buildLocalVerdictResponse } from "@/lib/local-verdict";
 
 /**
  * POST /api/verdict
@@ -29,6 +30,7 @@ import { buildAspectAnalysis } from "@/lib/aspects";
  * Response: VerdictResponse with English and Arabic outputs
  */
 export async function POST(request: NextRequest) {
+  let validatedRequest: { reviews: string[]; productName?: string } | null = null;
   try {
     // Parse and validate request
     const body = await request.json();
@@ -70,7 +72,7 @@ export async function POST(request: NextRequest) {
       return NextResponse.json(validatedEmpty, { status: 200 });
     }
 
-    const validatedRequest = VerdictRequestSchema.parse(body);
+    validatedRequest = VerdictRequestSchema.parse(body);
   const aspectAnalysis = buildAspectAnalysis(validatedRequest.reviews);
 
     // Format reviews for prompt injection
@@ -91,7 +93,7 @@ export async function POST(request: NextRequest) {
       {
         model: useGroq ? "llama-3.1-70b-versatile" : (process.env.OPENROUTER_MODEL || "gpt-3.5-turbo"),
         temperature: 0.7,
-        maxTokens: 2048,
+        maxTokens: 1200,
         provider: useGroq ? "groq" : "openrouter",
       }
     );
@@ -140,6 +142,11 @@ export async function POST(request: NextRequest) {
 
     // Handle API errors
     if (err.message.includes("API")) {
+      if (validatedRequest?.reviews?.length) {
+        const fallback = buildLocalVerdictResponse(validatedRequest.reviews, validatedRequest.productName);
+        return NextResponse.json(fallback, { status: 200 });
+      }
+
       return NextResponse.json(
         {
           error: "Inference API error",

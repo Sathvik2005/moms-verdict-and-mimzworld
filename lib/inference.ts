@@ -28,7 +28,7 @@ export interface InferenceOptions {
 const DEFAULT_OPTIONS: InferenceOptions = {
   model: process.env.OPENROUTER_MODEL || "gpt-3.5-turbo",
   temperature: 0.7,
-  maxTokens: 2048,
+  maxTokens: 1200,
   provider: "openrouter",
   timeout: 30000, // 30 seconds
   maxRetries: 2,
@@ -71,6 +71,10 @@ export async function callInferenceAPI(
     } catch (error) {
       lastError = error as Error;
       const isLastAttempt = attempt === (config.maxRetries || 0);
+
+      if (lastError.message.includes("status 402")) {
+        throw new Error(`Inference API error: ${lastError.message}`);
+      }
 
       // If OpenRouter failed and GROQ_API_KEY is available, try Groq once
       if (!attemptedGroqFallback && config.provider === 'openrouter' && GROQ_API_KEY) {
