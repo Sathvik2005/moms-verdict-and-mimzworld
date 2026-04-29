@@ -1,11 +1,13 @@
-# 🧠 Moms Verdict Engine
+# Moms Verdict — Voice-First Multilingual AI Review Intelligence
 
+A production-ready AI system that converts real moms’ spoken experiences into structured, trustworthy product insights in English and Arabic.
 **Grounded Review Intelligence System**
 
 Transform messy, contradictory product reviews into structured, evidence-based verdicts that moms trust. Multilingual support (English & Arabic) with confidence scores and comprehensive analysis.
 
 The app also supports a voice-first flow: speak naturally, transcribe, extract review signals with Groq, and hear a calm spoken reply while the same structured verdict drives the UI.
 
+Built for Mumzworld to bridge the gap between raw, emotional feedback and confident purchase decisions.
 ---
 
 ## 🎯 Core Idea
